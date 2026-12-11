@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10377f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Consulta tu copia cifrada de QZN Passcheck en este dispositivo. Sin subir tu bóveda a GitHub.">
+<title>QZN Passcheck</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="QZN Passcheck, inicio"><img src="./icons/icon-192.png" width="40" height="40" alt=""><span>QZN<span class="brand-sub">Passcheck</span></span></a><button id="help-open" class="icon-button" type="button" aria-label="Ayuda y privacidad">?</button></header>
+<main>
+<section id="locked-view" class="locked-view">
+<div class="vault-mark" aria-hidden="true"><img src="./icons/icon-192.png" width="80" height="80" alt=""></div>
+<div class="eyebrow">TU BÓVEDA, CONTIGO</div>
+<h1 id="welcome-title">Tus accesos.<br>Solo en tu móvil.</h1>
+<p id="welcome-copy" class="lead">Abre una copia cifrada desde iCloud Drive, Google Drive o Archivos. Se queda en este dispositivo.</p>
+<div id="empty-controls"><button id="choose-first" type="button" class="primary wide">Elegir copia cifrada</button><p class="hint">Formato .qzn de QZN Passcheck para Mac</p></div>
+<div id="unlock-controls" class="unlock-card" hidden>
+<div class="local-label"><span class="dot" aria-hidden="true"></span><span id="backup-label">Copia cifrada en este dispositivo</span></div>
+<form id="unlock-form"><label for="master">Contraseña maestra</label><div class="master-row"><input id="master" type="password" autocomplete="off" required maxlength="4096" placeholder="Contraseña de esta copia" aria-describedby="unlock-status"><button id="show-master" type="button" class="quiet" aria-label="Mostrar contraseña maestra">Ver</button></div><button id="unlock-button" class="primary wide" type="submit">Desbloquear mi bóveda</button></form>
+<p id="unlock-status" class="status" role="status" aria-live="polite"></p>
+<button id="choose-another" type="button" class="text-button">Elegir otra copia</button><button id="cancel-import" type="button" class="text-button" hidden>Volver a la copia guardada</button>
+</div>
+<div class="privacy-line"><span class="shield" aria-hidden="true">◇</span><p><strong>Cifrada en tu dispositivo</strong><br>Tu copia y tu contraseña no se envían a GitHub.</p></div>
+</section>
+<section id="vault-view" class="vault-view" hidden>
+<div class="vault-heading"><div><div class="eyebrow">MI BÓVEDA LOCAL</div><h1>Tus accesos</h1><p id="vault-count" class="muted"></p></div><button id="lock-button" class="secondary" type="button">Bloquear</button></div>
+<label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar nombre, usuario o web" aria-label="Buscar accesos" autocomplete="off"><span class="keycap" aria-hidden="true">⌘ K</span></label>
+<div class="filters"><button id="filter-all" type="button" class="filter active" aria-pressed="true">Todos</button><button id="filter-favorites" type="button" class="filter" aria-pressed="false">Favoritos</button><span id="copy-date" class="import-date"></span></div>
+<p id="no-results" class="empty-results" hidden>No hay accesos que coincidan.</p>
+<div id="entry-list" class="entry-list" role="list" aria-label="Accesos guardados"></div>
+<div class="vault-tools"><button id="import-update" class="text-button" type="button">Actualizar copia</button><button id="forget-vault" class="text-button danger" type="button">Eliminar del dispositivo</button></div>
+<p class="hint">Lectura de tu última copia. Los cambios del Mac requieren volver a importar.</p>
+</section>
+</main>
+<footer class="page-footer"><span>QZN PASSCHECK</span><span>Local · Cifrado · Sin cuenta</span></footer>
+<input id="backup-file" type="file" hidden aria-label="Seleccionar copia de seguridad">
+<dialog id="detail-dialog" class="detail-dialog"><div class="dialog-header"><div class="site-icon" id="detail-icon" aria-hidden="true"></div><button id="detail-close" class="icon-button" type="button" aria-label="Cerrar acceso">×</button></div><h2 id="detail-title"></h2><p id="detail-host" class="muted"></p><div class="detail-fields"><label>Usuario</label><div class="field-row"><span id="detail-user" class="selectable"></span><button id="copy-user" class="quiet" type="button">Copiar</button></div><label>Contraseña</label><div class="field-row password-row"><span id="detail-password" class="selectable password-text"></span><button id="toggle-password" class="quiet" type="button">Ver</button><button id="copy-password" class="quiet" type="button">Copiar</button></div><div id="detail-notes-group"><label>Notas</label><p id="detail-notes" class="notes selectable"></p></div><a id="detail-website" class="website-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir sitio web</a></div><p id="detail-status" class="status" role="status" aria-live="polite"></p></dialog>
+<dialog id="help-dialog" class="help-dialog"><div class="dialog-header"><h2>Tu copia, en tu móvil</h2><button id="help-close" class="icon-button" type="button" aria-label="Cerrar ayuda">×</button></div><h3>Importar desde la nube</h3><p>En el Mac, guarda una copia cifrada .qzn en iCloud Drive o Google Drive. Aquí pulsa «Elegir copia cifrada» y selecciónala desde Archivos. Para Google Drive, activa su ubicación en la app Archivos del iPhone.</p><h3>Instalar en el iPhone</h3><p>Abre esta dirección en Safari. Pulsa Compartir, Añadir a pantalla de inicio y, si aparece, Abrir como app web. Importa tu copia desde la app instalada.</p><h3>Privacidad</h3><p>GitHub aloja solo los archivos de la aplicación. La importación se realiza en el dispositivo y no hace una subida. Solo se conserva la copia cifrada; la contraseña maestra y los datos descifrados no se guardan en la base de datos.</p><p>La app se bloquea al pasar a segundo plano y tras un minuto sin usarla. Puede funcionar sin conexión después de cargar sus archivos. Conserva la copia original: iOS puede borrar el almacenamiento de una web.</p><p>El acceso a la página permite a GitHub recibir los datos normales de una visita, como la dirección IP; no incluye tu archivo ni tus contraseñas. Como toda app web, hay que confiar en el código que se sirve y proteger sus actualizaciones.</p><p class="hint">Versión 1.0.0 · Lector local de copias QZN</p></dialog>
+<noscript><p>Activa JavaScript para descifrar tu copia en el dispositivo.</p></noscript>
+</body></html>

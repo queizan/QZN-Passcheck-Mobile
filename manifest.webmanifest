@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "QZN Passcheck",
+  "short_name": "Passcheck",
+  "description": "Tu copia cifrada de contraseñas, solo en este dispositivo.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#10377f",
+  "icons": [
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
