@@ -1,0 +1,12 @@
+.DS_Store
+*.qzn
+*.opvault
+*.1pux
+*.1pif
+*.csv
+*.sqlite*
+*.db
+*.pem
+.env*
+node_modules/
+test-output/
