@@ -1,5 +1,5 @@
 // Cache ONLY the explicit static application shell. Never cache or upload vault files.
-const VERSION='qzn-passcheck-mobile-1.0.0';
+const VERSION='qzn-passcheck-mobile-1.0.1';
 const BASE=new URL('./',self.location.href);
 const PREFIX='qzn-passcheck-mobile:'+BASE.pathname+':';
 const CACHE=PREFIX+VERSION;

@@ -18,16 +18,30 @@ export function parseEnvelope(text) {
 export async function decryptVault(envelope, password, cryptoAPI = globalThis.crypto) {
   if (!cryptoAPI?.subtle) throw new Error('Abre la aplicación por HTTPS en Safari.');
   if (typeof password !== 'string' || !password.length) throw new Error('Introduce la contraseña maestra de esta copia.');
-  const passBytes = new TextEncoder().encode(password);
+  // Keep the exact password first. Apple keyboards can encode the same accented
+  // character as one code point or a letter + combining mark. Authenticate each
+  // canonical representation with GCM; never trim, change case or punctuation.
+  const candidates = [...new Set([password,password.normalize('NFC'),password.normalize('NFD')])];
+  const salt=decodeBase64(envelope.salt), combined=decodeBase64(envelope.sealed);
   let clear;
   try {
-    const material = await cryptoAPI.subtle.importKey('raw', passBytes, 'PBKDF2', false, ['deriveKey']);
-    passBytes.fill(0);
-    const key = await cryptoAPI.subtle.deriveKey({name:'PBKDF2', hash:'SHA-256', salt:decodeBase64(envelope.salt), iterations:envelope.rounds}, material, {name:'AES-GCM',length:256}, false, ['decrypt']);
-    const combined = decodeBase64(envelope.sealed);
-    clear = new Uint8Array(await cryptoAPI.subtle.decrypt({name:'AES-GCM', iv:combined.subarray(0,12), tagLength:128}, key, combined.subarray(12)));
-  } catch { throw new Error('Contraseña incorrecta o copia dañada.'); }
-  finally { passBytes.fill(0); }
+    for (const candidate of candidates) {
+      const passBytes=new TextEncoder().encode(candidate);
+      let key;
+      try {
+        const material=await cryptoAPI.subtle.importKey('raw',passBytes,'PBKDF2',false,['deriveKey']);
+        key=await cryptoAPI.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:envelope.rounds},material,{name:'AES-GCM',length:256},false,['decrypt']);
+      } catch { throw new Error('Este navegador no ha podido preparar el descifrado local. Actualiza Safari e inténtalo de nuevo.'); }
+      finally { passBytes.fill(0); }
+      try {
+        clear=new Uint8Array(await cryptoAPI.subtle.decrypt({name:'AES-GCM',iv:combined.subarray(0,12),tagLength:128},key,combined.subarray(12)));
+        break;
+      } catch(error) {
+        if(error?.name!=='OperationError') throw new Error('El navegador no ha podido ejecutar el descifrado local. Actualiza Safari e inténtalo de nuevo.');
+      }
+    }
+  } finally { candidates.fill(''); }
+  if(!clear) throw new Error('No se pudo abrir esta copia con la contraseña introducida. Comprueba los caracteres con «Ver» y utiliza una copia .qzn reciente. También puede ocurrir si el archivo está dañado.');
   let vault;
   try { vault = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(clear)); }
   catch { throw new Error('No se puede leer el contenido de esta copia.'); }

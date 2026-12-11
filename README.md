@@ -12,6 +12,12 @@ Lector de copias cifradas de QZN Passcheck para iPhone/Safari. La web y su códi
 
 La bóveda se bloquea después de un minuto de inactividad, al pasar a segundo plano y al recargar. Este lector no modifica ni sincroniza la bóveda original. Los elementos de la papelera no aparecen. No hay acceso automático a iCloud/Drive ni integración con el autorrelleno del sistema.
 
+### Si la contraseña no abre la copia
+
+La versión 1.0.1 comprueba primero los caracteres exactos y después sus representaciones Unicode equivalentes NFC/NFD, para admitir tildes y «ñ» introducidas desde teclados distintos. No elimina espacios ni cambia mayúsculas o signos. También desactiva la autocorrección y las mayúsculas automáticas cuando se muestra la contraseña. Un fallo de soporte criptográfico del navegador tiene un mensaje separado.
+
+Comprueba la versión en Ayuda. Tras una actualización, cierra las ventanas de esta web en Safari y la app instalada, vuelve a abrir y recarga; si la versión anterior todavía aparece, cierra y abre una segunda vez para activar la actualización pendiente. No hace falta borrar la copia local. Usa «Ver» para comprobar los caracteres sin compartirlos. Si sigue fallando, guarda una copia `.qzn` nueva desde el Mac y selecciónala con «Elegir otra copia». Una copia antigua puede pertenecer a otra bóveda o conservar una contraseña anterior.
+
 ## Datos que se guardan y datos que se publican
 
 - **Repositorio/GitHub Pages:** solo HTML, CSS, JavaScript, manifiesto, iconos y documentación. No contiene archivos `.qzn`, CSV, bibliotecas OPVault, contraseñas ni datos del usuario.
@@ -31,7 +37,7 @@ Copia versión 1 de la app macOS: PBKDF2-HMAC-SHA256 (`rounds` del archivo, entr
 
 ## Verificación
 
-Las pruebas locales están fuera de la carpeta que se publica. Comprueban interoperabilidad con una copia ficticia creada por Swift/CryptoKit, clave incorrecta, manipulación del ciphertext, límites, descarte de la papelera y reglas de publicación/red. Se ha comprobado el flujo de importar, desbloquear, mostrar/copiar, bloquear, recargar y rechazar clave incorrecta en el navegador de prueba WebKit. Falta la comprobación en un iPhone físico y una auditoría de seguridad independiente.
+Las pruebas locales están fuera de la carpeta que se publica. Comprueban interoperabilidad con copias ficticias creadas por el Store real de la app macOS, equivalencia Unicode en ambas direcciones, rechazo de cambios de espacios/mayúsculas, fallo del soporte criptográfico, clave incorrecta, manipulación del ciphertext, límites, descarte de la papelera y reglas de publicación/red. Se ha comprobado el flujo de importar, desbloquear, mostrar/copiar, bloquear, recargar y rechazar clave incorrecta en el navegador de prueba WebKit. Falta la comprobación en un iPhone físico y una auditoría de seguridad independiente.
 
 ## Desarrollo y publicación
 
